@@ -28,7 +28,7 @@ function fq_page_overview() {
 	echo '</tbody></table>';
 	if ( function_exists( 'fqt_url' ) ) :
 	echo '<h2>Entwurfsvorschau (nur für angemeldete Administratoren)</h2><p>';
-	foreach ( array( 'imprint' => 'Impressum', 'partners' => 'Partner / Erklärung zur Zusammenarbeit' ) as $pg => $label ) {
+	foreach ( array( 'imprint' => 'Impressum', 'privacy' => 'Datenschutz', 'partners' => 'Partner / Erklärung zur Zusammenarbeit' ) as $pg => $label ) {
 		foreach ( array( 'de', 'en', 'fa' ) as $l ) {
 			if ( 'fa' === $l && ! fq_setting( 'fa_preview' ) ) {
 				continue;

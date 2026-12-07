@@ -20,13 +20,8 @@ fqt_page_head( fqt_t( 'kicker' ), fqt_t( 'title' ), fqt_t( 'lead' ) );
 	</div>
 </section>
 <?php endif; ?>
-<?php if ( ! $public ) : ?>
-<section class="section section-top-0">
-	<div class="wrap"><p class="note listing-note"><?php fqt_e( 'listing_note' ); ?></p></div>
-</section>
-<?php endif; ?>
 
-<section class="section<?php echo $public ? ' section-tint' : ''; ?>">
+<section class="section<?php echo ( $public || $preview ) ? ' section-tint' : ' section-top-0'; ?>">
 	<div class="wrap split">
 		<div class="split-head">
 			<?php fqt_kicker( fqt_t( 'become_title' ) ); ?>

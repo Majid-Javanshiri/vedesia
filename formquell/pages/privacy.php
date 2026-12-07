@@ -1,12 +1,17 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+// Public version kept unchanged until the operator's legal details are confirmed; the revised version is shown only as an administrator draft.
+if ( fq_draft_preview() ) {
+	include __DIR__ . '/privacy-draft.php';
+	return;
+}
 $lang   = fqt_lang();
 $de     = 'de' === $lang;
 $custom = trim( (string) fq_setting( 'privacy_' . $lang ) );
 $s      = function ( $k ) {
 	return trim( (string) fq_setting( $k ) );
 };
-$ctrl   = fq_operator() ? array_filter( array( fq_operator(), $s( 'street' ), $s( 'postcode_city' ), $s( 'country_' . ( $de ? 'de' : 'en' ) ) ) ) : array();
+$ctrl   = array_filter( array( fqt_legacy_company( $lang ), $s( 'street' ), $s( 'postcode_city' ), $s( 'country_' . $lang ) ) );
 $host   = $s( 'hosting_provider' );
 $loc    = $s( 'hosting_location' );
 $in_eu  = fq_setting( 'hosting_in_eu' );
@@ -19,7 +24,7 @@ fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' )
 		<?php echo wp_kses_post( wpautop( $custom ) ); ?>
 <?php elseif ( $de ) : ?>
 		<h2 class="h3">1. Verantwortlicher</h2>
-		<p><?php echo $ctrl ? implode( '<br>', array_map( 'esc_html', $ctrl ) ) : 'Die Angaben zum Verantwortlichen werden ergänzt.'; // phpcs:ignore ?><?php if ( $s( 'email' ) ) : ?><br>E-Mail: <?php echo esc_html( antispambot( $s( 'email' ) ) ); ?><?php endif; ?></p>
+		<p><?php echo implode( '<br>', array_map( 'esc_html', $ctrl ) ); // phpcs:ignore ?><?php if ( $s( 'email' ) ) : ?><br>E-Mail: <?php echo esc_html( antispambot( $s( 'email' ) ) ); ?><?php endif; ?></p>
 
 		<h2 class="h3">2. Das Wichtigste in Kürze</h2>
 		<p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und bindet keine Inhalte externer Anbieter ein. Schriften und alle übrigen Dateien werden von unserem eigenen Server geladen. Personenbezogene Daten verarbeiten wir nur beim Aufruf der Website (Server-Protokolle) und wenn Sie uns eine Anfrage senden.</p>
@@ -42,7 +47,7 @@ fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' )
 		<p class="note">Stand: <?php echo esc_html( wp_date( 'F Y', null, null ) ); ?></p>
 <?php else : ?>
 		<h2 class="h3">1. Controller</h2>
-		<p><?php echo $ctrl ? implode( '<br>', array_map( 'esc_html', $ctrl ) ) : 'Details of the controller will be added.'; // phpcs:ignore ?><?php if ( $s( 'email' ) ) : ?><br>Email: <?php echo esc_html( antispambot( $s( 'email' ) ) ); ?><?php endif; ?></p>
+		<p><?php echo implode( '<br>', array_map( 'esc_html', $ctrl ) ); // phpcs:ignore ?><?php if ( $s( 'email' ) ) : ?><br>Email: <?php echo esc_html( antispambot( $s( 'email' ) ) ); ?><?php endif; ?></p>
 
 		<h2 class="h3">2. In brief</h2>
 		<p>This website sets no cookies, uses no analytics or advertising services and embeds no content from external providers. Fonts and all other files are loaded from our own server. We process personal data only when the website is accessed (server logs) and when you send us an enquiry.</p>

@@ -139,3 +139,9 @@ function fqt_coop_statement( $draft = false ) {
 		'{licensor}' => $fill( fq_setting( 'licensor_name' ), $ph[1] ),
 	) );
 }
+
+/** Name as shown on the current public legal pages (unchanged until confirmed operator details replace them). */
+function fqt_legacy_company( $lang ) {
+	$name = trim( (string) fq_setting( 'company_name' ) );
+	return '' === $name ? '' : $name . ' ' . fq_ui( 'status.in_registration', $lang );
+}
