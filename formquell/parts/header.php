@@ -6,12 +6,12 @@ $other = 'de' === $lang ? 'en' : 'de';
 $nav   = array( 'licensing', 'standard', 'partners', 'company' );
 $canon = '404' === $page ? '' : fqt_url( $page, $lang );
 ?><!doctype html>
-<html lang="<?php echo esc_attr( $lang ); ?>" class="no-js">
+<html lang="<?php echo esc_attr( $lang ); ?>" dir="<?php echo 'fa' === $lang ? 'rtl' : 'ltr'; ?>" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="<?php echo esc_attr( fqt_meta( 'desc' ) ); ?>">
-<?php if ( $canon ) : ?>
+<?php if ( $canon && 'fa' !== $lang ) : ?>
 <link rel="canonical" href="<?php echo esc_url( $canon ); ?>">
 <link rel="alternate" hreflang="de" href="<?php echo esc_url( fqt_url( $page, 'de' ) ); ?>">
 <link rel="alternate" hreflang="en" href="<?php echo esc_url( fqt_url( $page, 'en' ) ); ?>">
@@ -25,7 +25,7 @@ $canon = '404' === $page ? '' : fqt_url( $page, $lang );
 <meta property="og:locale" content="<?php echo 'de' === $lang ? 'de_DE' : 'en_GB'; ?>">
 <?php endif; ?>
 <link rel="icon" href="<?php echo esc_url( FQT_URI . '/assets/img/favicon.svg' ); ?>" type="image/svg+xml">
-<link rel="preload" href="<?php echo esc_url( FQT_URI . '/assets/fonts/geist-latin-wght-normal.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url( FQT_URI . '/assets/fonts/' . ( 'fa' === $lang ? 'vazirmatn-arabic-wght-normal.woff2' : 'geist-latin-wght-normal.woff2' ) ); ?>" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#F4F2ED">
 <?php wp_head(); ?>
 </head>
@@ -45,7 +45,11 @@ $canon = '404' === $page ? '' : fqt_url( $page, $lang );
 				<?php endforeach; ?>
 			</ul>
 			<div class="nav-foot">
+				<?php if ( 'fa' === $lang ) : ?>
+					<span class="lang lang-multi"><span class="lang-cur">FA</span><span class="lang-sep">/</span><a href="<?php echo esc_url( '404' === $page ? fqt_url( 'home', 'de' ) : fqt_url( $page, 'de' ) ); ?>" hreflang="de" lang="de">DE</a><span class="lang-sep">/</span><a href="<?php echo esc_url( '404' === $page ? fqt_url( 'home', 'en' ) : fqt_url( $page, 'en' ) ); ?>" hreflang="en" lang="en">EN</a></span>
+				<?php else : ?>
 				<a class="lang" href="<?php echo esc_url( '404' === $page ? fqt_url( 'home', $other ) : fqt_url( $page, $other ) ); ?>" hreflang="<?php echo esc_attr( $other ); ?>" lang="<?php echo esc_attr( $other ); ?>" aria-label="<?php echo esc_attr( fqt_ui( 'lang.label' ) . ': ' . ( 'de' === $other ? 'Deutsch' : 'English' ) ); ?>"><span class="lang-cur"><?php echo esc_html( strtoupper( $lang ) ); ?></span><span class="lang-sep">/</span><span><?php echo esc_html( strtoupper( $other ) ); ?></span></a>
+				<?php endif; ?>
 				<a class="btn btn-ink btn-sm" href="<?php echo esc_url( fqt_url( 'contact' ) ); ?>"<?php echo 'contact' === $page ? ' aria-current="page"' : ''; ?>><?php fqt_uie( 'cta.request' ); ?></a>
 			</div>
 		</nav>

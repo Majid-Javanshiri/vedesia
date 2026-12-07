@@ -103,6 +103,58 @@
       "evidence.date": "Date",
       "evidence.file": "Report",
       "contact.direct": "Direct contact"
+    },
+    "fa": {
+      "nav.home": "خانه",
+      "nav.licensing": "مدل لیسانس",
+      "nav.standard": "استاندارد و کیفیت",
+      "nav.partners": "شرکا",
+      "nav.company": "شرکت",
+      "nav.contact": "تماس",
+      "nav.imprint": "اطلاعات حقوقی",
+      "nav.privacy": "حریم خصوصی",
+      "cta.request": "درخواست لیسانس",
+      "cta.model": "آشنایی با مدل لیسانس",
+      "menu": "منو",
+      "close": "بستن",
+      "skip": "رفتن به محتوا",
+      "lang.label": "زبان",
+      "footer.claim": "استاندارد، فناوری و برند برای چینی.",
+      "footer.legal": "حقوقی",
+      "footer.site": "سایت",
+      "status.in_registration": "(در حال ثبت)",
+      "form.kind": "موضوع درخواست",
+      "form.kind.manufacturer": "لیسانس تولید",
+      "form.kind.brand": "لیسانس برند و توزیع",
+      "form.kind.technology": "فناوری و دانش فنی",
+      "form.kind.other": "سایر درخواست‌ها",
+      "form.company": "شرکت",
+      "form.name": "نام",
+      "form.email": "ایمیل",
+      "form.country": "کشور",
+      "form.message": "پیام",
+      "form.message.hint": "گروه محصولات، ظرفیت، بازارهای هدف و هر چه برای درخواست شما مهم است.",
+      "form.consent": "موافقم اطلاعاتم برای رسیدگی به این درخواست ذخیره و استفاده شود. جزئیات در سیاست حریم خصوصی.",
+      "form.submit": "ارسال درخواست",
+      "form.sending": "در حال ارسال …",
+      "form.ok.title": "سپاس.",
+      "form.ok": "درخواست شما دریافت شد. با شما تماس می‌گیریم.",
+      "form.err": "درخواست ارسال نشد. لطفاً فیلدهای مشخص‌شده را بررسی کنید یا دوباره تلاش کنید.",
+      "form.err.net": "اتصال برقرار نیست. لطفاً دوباره تلاش کنید.",
+      "form.retry": "ارسال دوباره",
+      "form.required": "الزامی",
+      "form.invalid.email": "لطفاً یک ایمیل معتبر وارد کنید.",
+      "404.title": "صفحه پیدا نشد",
+      "404.text": "این نشانی وجود ندارد یا دیگر در دسترس نیست.",
+      "404.back": "بازگشت به خانه",
+      "partner.licensed": "تولیدکننده دارای لیسانس",
+      "partner.visit": "مشاهده وب‌سایت",
+      "evidence.test": "آزمون",
+      "evidence.method": "استاندارد / روش",
+      "evidence.result": "نتیجه",
+      "evidence.date": "تاریخ",
+      "evidence.file": "گزارش",
+      "contact.direct": "تماس مستقیم"
     }
   },
   "pages": {
@@ -150,6 +202,28 @@
         "cta_title": "For manufacturers and brands.",
         "cta_text": "You make porcelain or run a brand and want to work to a clear standard? Tell us about your plans.",
         "drawing_label": "Half section · plate and cup"
+      },
+      "fa": {
+        "meta_title": "FORMQUELL – استاندارد، فناوری و برند برای چینی",
+        "meta_desc": "FORMQUELL استاندارد، فناوری و برند چینی را توسعه می‌دهد و به تولیدکنندگان منتخب لیسانس می‌دهد.",
+        "kicker": "چینی · استاندارد · لیسانس",
+        "title_a": "سرچشمهٔ",
+        "title_b": "",
+        "title_c": "فرم.",
+        "lead": "FORMQUELL استاندارد، فناوری و برند چینی را توسعه می‌دهد و آن را به تولیدکنندگان منتخب لیسانس می‌دهد؛ تا هر قطعه‌ای که نام ما را دارد، با قواعدی یکسان ساخته شود.",
+        "pillars_kicker": "مدل لیسانس",
+        "pillars_title": "سه جزء. یک لیسانس.",
+        "pillars_lead": "بسته به شریک، لیسانس می‌تواند یک، دو یا هر سه جزء را در بر بگیرد. این سه با هم یک نظام کامل می‌سازند؛ از بدنه تا قطعهٔ نهایی.",
+        "pillars": "استاندارد :: الزامات قطعی برای بدنه، لعاب، پخت، دقت ابعادی و کنترل نهایی؛ همراه با برنامهٔ آزمون و مستندسازی.\nفناوری :: دانش فنی فرمول بدنه، قالب‌سازی، فناوری کوره و تزئین؛ منتقل‌شده، پیاده‌شده و همراهی‌شده در کارخانه.\nبرند :: حق درج نام و نشان FORMQUELL روی محصولات تأییدشده؛ طبق قواعد مشخص برای مهر زیر ظرف و ارتباطات.",
+        "steps_kicker": "روند",
+        "steps_title": "یک لیسانس چگونه شکل می‌گیرد.",
+        "steps": "درخواست :: شما کارخانه، گروه محصولات و اهدافتان را شرح می‌دهید.\nارزیابی :: تولید، فرایندها و نمونه‌قطعات را بررسی می‌کنیم.\nتوافق :: دامنه، قلمرو و مدت لیسانس تعیین می‌شود.\nپیاده‌سازی :: انتقال فناوری، برنامهٔ آزمون و آموزش در کارخانه.\nتولید :: تولید مطابق استاندارد، با کنترل و تأیید مستمر.",
+        "statement": "فرم اتفاقی نیست. نتیجهٔ تصمیم‌هایی است که می‌توان آن‌ها را اندازه گرفت، آزمود و تکرار کرد.",
+        "partners_kicker": "شرکا",
+        "partners_title": "تولیدکنندگان دارای لیسانس",
+        "cta_title": "برای تولیدکنندگان و برندها.",
+        "cta_text": "چینی تولید می‌کنید یا برندی دارید و می‌خواهید طبق یک استاندارد روشن کار کنید؟ برنامه‌تان را برای ما شرح دهید.",
+        "drawing_label": "Halbschnitt · Teller und Tasse"
       }
     },
     "licensing": {
@@ -194,6 +268,27 @@
         "terms_title": "Framework",
         "terms": "Scope :: Which building blocks, product groups and collections the licence covers.\nTerritory :: In which markets licensed products are offered.\nTerm :: Duration of the licence and conditions for renewal.\nInspection :: How and how often compliance with the standard is checked.",
         "terms_note": "These points are agreed individually for each licence."
+      },
+      "fa": {
+        "meta_title": "مدل لیسانس – FORMQUELL",
+        "meta_desc": "استاندارد، فناوری و برند: سه جزء لیسانس FORMQUELL و این‌که برای چه کسانی است.",
+        "kicker": "مدل لیسانس",
+        "title": "لیسانس FORMQUELL شامل چه چیزهایی است.",
+        "lead": "هر لیسانس تا سه جزء را با هم ترکیب می‌کند. این‌که کدام جزء مناسب است، به کارخانه، محصولات و بازارهای شما بستگی دارد.",
+        "standard_title": "استاندارد",
+        "standard_text": "استاندارد FORMQUELL به‌طور قطعی مشخص می‌کند که یک محصول چه ویژگی‌هایی باید داشته باشد و این ویژگی‌ها چگونه آزموده می‌شوند. این استاندارد پایهٔ هر لیسانس است.",
+        "standard_items": "الزامات مواد اولیه، بدنه و لعاب\nمشخصات پخت، دقت ابعادی و سطح\nبرنامهٔ آزمون با تناوب، روش و حدود مجاز\nمستندسازی و ردیابی برای هر بچ تولید",
+        "technology_title": "فناوری",
+        "technology_text": "هر جا کارخانه به فرایند تازه‌ای نیاز داشته باشد، دانش فنی لازم را منتقل می‌کنیم؛ نه در قالب کاغذ، بلکه با پیاده‌سازی و همراهی تا رسیدن به تولید پایدار.",
+        "technology_items": "فرمول و آماده‌سازی بدنه\nقالب‌سازی و شکل‌دهی\nفناوری کوره و کنترل پخت\nفنون تزئین و پرداخت نهایی",
+        "brand_title": "برند",
+        "brand_text": "محصولات تأییدشده می‌توانند نام و نشان FORMQUELL را داشته باشند. تأیید برای هر محصول یا مجموعه و پس از قبولی در آزمون داده می‌شود.",
+        "brand_items": "تأیید برای هر محصول یا مجموعه\nقواعد مهر زیر ظرف، بسته‌بندی و ارتباطات\nمعرفی مشترک به فروشندگان و مشتریان\nلغو تأیید در صورت انحراف از استاندارد",
+        "who_title": "برای چه کسانی؟",
+        "who": "تولیدکنندگان :: کارخانه‌هایی که می‌خواهند طبق یک استاندارد روشن تولید کنند، فرایندهایشان را ارتقا دهند و محصولاتشان را با نشانی معتبر عرضه کنند.\nبرندها و فروشندگان :: شرکت‌هایی که چینی را با برند خود می‌فروشند و به دنبال استانداردی آزموده و تولیدی شایسته‌اند.",
+        "terms_title": "چارچوب",
+        "terms": "دامنه :: لیسانس کدام اجزا، گروه‌های محصول و مجموعه‌ها را در بر می‌گیرد.\nقلمرو :: محصولات دارای لیسانس در کدام بازارها عرضه می‌شوند.\nمدت :: مدت لیسانس و شرایط تمدید.\nبازرسی :: انطباق با استاندارد چگونه و هر چند وقت یک بار کنترل می‌شود.",
+        "terms_note": "این موارد برای هر لیسانس جداگانه توافق می‌شوند."
       }
     },
     "standard": {
@@ -220,6 +315,18 @@
         "assurance": "Test plan :: Every plant works to a test plan with defined method, frequency and limits.\nDocumentation :: Test results are documented per batch and are traceable.\nAudit :: FORMQUELL reviews plant and processes at defined intervals.\nApproval :: Only tested products are approved for marking.",
         "evidence_title": "Test records",
         "evidence_lead": "Published test results for licensed products."
+      },
+      "fa": {
+        "meta_title": "استاندارد و کیفیت – FORMQUELL",
+        "meta_desc": "استاندارد FORMQUELL چه چیزهایی را تعیین می‌کند و انطباق با آن چگونه آزموده و مستند می‌شود.",
+        "kicker": "استاندارد و کیفیت",
+        "title": "استاندارد چه چیزهایی را تعیین می‌کند.",
+        "lead": "استاندارد برای همهٔ کارخانه‌های دارای لیسانس یکسان است. مشخص می‌کند چه چیزی اندازه‌گیری شود، هر چند وقت یک بار، و با چه نتیجه‌ای یک قطعه تأیید شود.",
+        "areas": "بدنه :: مواد اولیه، ترکیب و آماده‌سازی؛ آزمون هر بچ پیش از مصرف.\nلعاب :: ترکیب، اعمال و سطح؛ الزامات آزمون تماس با مواد غذایی طبق مقررات هر بازار هدف.\nپخت :: منحنی پخت، اتمسفر و کنترل کوره؛ ثبت هر پخت.\nابعاد و فرم :: تلرانس ابعاد، صافی و ضخامت دیواره برای هر محصول.\nتزئین :: رنگ‌ها، فلزات گران‌بها، چسبندگی و دوام تزئین.\nکنترل نهایی :: بازرسی چشمی، نمونه‌برداری و تأیید پیش از ارسال.",
+        "assurance_title": "انطباق چگونه تضمین می‌شود",
+        "assurance": "برنامهٔ آزمون :: هر کارخانه طبق برنامهٔ آزمونی با روش، تناوب و حدود مجاز مشخص کار می‌کند.\nمستندسازی :: نتایج آزمون برای هر بچ ثبت می‌شود و قابل ردیابی است.\nممیزی :: FORMQUELL کارخانه و فرایندها را در فواصل مشخص بازبینی می‌کند.\nتأیید :: فقط محصولات آزموده‌شده مجوز درج نشان را می‌گیرند.",
+        "evidence_title": "مستندات آزمون",
+        "evidence_lead": "نتایج منتشرشدهٔ آزمون محصولات دارای لیسانس."
       }
     },
     "partners": {
@@ -240,6 +347,15 @@
         "lead": "Licence partners manufacture independently – under the shared standard and with approved products.",
         "become_title": "Become a partner",
         "become": "Production :: A plant with its own porcelain production, willing to align its processes with the standard.\nTransparency :: Open access to processes, test results and documentation.\nContinuity :: A long-term interest in consistent quality and joint development."
+      },
+      "fa": {
+        "meta_title": "شرکا – FORMQUELL",
+        "meta_desc": "تولیدکنندگان دارای لیسانس FORMQUELL و مسیر همکاری.",
+        "kicker": "شرکا",
+        "title": "تولیدکنندگانی که طبق استاندارد ما کار می‌کنند.",
+        "lead": "شرکای لیسانس مستقل تولید می‌کنند؛ تحت استاندارد مشترک و با محصولات تأییدشده.",
+        "become_title": "شریک شوید",
+        "become": "تولید :: کارخانه‌ای با تولید چینی خود و آمادگی برای هماهنگ کردن فرایندها با استاندارد.\nشفافیت :: دسترسی باز به فرایندها، نتایج آزمون و مستندات.\nتداوم :: علاقه‌ای بلندمدت به کیفیت پایدار و توسعهٔ مشترک."
       }
     },
     "company": {
@@ -260,6 +376,15 @@
         "lead": "FORMQUELL is a brand of {company}. We develop the standard, the technology and the brand – production lies with our licence partners.",
         "values_title": "What we stand for",
         "values": "Precision :: Requirements that can be measured – instead of promises that cannot be tested.\nTraceability :: Every approval rests on documented tests.\nPartnership :: We support our partners for the long term, from the first sample to stable production."
+      },
+      "fa": {
+        "meta_title": "شرکت – FORMQUELL",
+        "meta_desc": "FORMQUELL برند شرکت Formquell Keramik GmbH است: استاندارد، فناوری و برند برای چینی.",
+        "kicker": "شرکت",
+        "title": "ما فرم و فرایند را به هم پیوند می‌دهیم.",
+        "lead": "FORMQUELL برند شرکت {company} است. ما استاندارد، فناوری و برند را توسعه می‌دهیم؛ تولید بر عهدهٔ شرکای لیسانس ماست.",
+        "values_title": "ارزش‌های ما",
+        "values": "دقت :: الزاماتی که می‌توان اندازه گرفت؛ به جای وعده‌هایی که نمی‌توان آزمود.\nقابلیت ردیابی :: هر تأیید بر پایهٔ آزمون‌های مستند است.\nشراکت :: شرکایمان را در بلندمدت همراهی می‌کنیم؛ از اولین نمونه تا تولید پایدار."
       }
     },
     "contact": {
@@ -276,6 +401,13 @@
         "kicker": "Contact",
         "title": "Let's talk about your plans.",
         "lead": "Briefly describe your company and what you have in mind. We reply personally."
+      },
+      "fa": {
+        "meta_title": "تماس – FORMQUELL",
+        "meta_desc": "درخواست لیسانس یا تماس با FORMQUELL.",
+        "kicker": "تماس",
+        "title": "دربارهٔ برنامهٔ شما گفت‌وگو کنیم.",
+        "lead": "شرکت و برنامه‌تان را کوتاه شرح دهید. شخصاً پاسخ می‌دهیم."
       }
     }
   }

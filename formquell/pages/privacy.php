@@ -10,8 +10,9 @@ $ctrl   = array_filter( array( fq_company( $lang ), $s( 'street' ), $s( 'postcod
 $host   = $s( 'hosting_provider' );
 $loc    = $s( 'hosting_location' );
 $in_eu  = fq_setting( 'hosting_in_eu' );
-fqt_page_head( $de ? 'Rechtliches' : 'Legal', $de ? 'Datenschutzerklärung' : 'Privacy policy' );
+fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' ), $de ? 'Datenschutzerklärung' : ( 'fa' === $lang ? 'سیاست حریم خصوصی' : 'Privacy policy' ) );
 ?>
+<?php if ( 'fa' === fqt_lang() ) : ?><div class="wrap"><p class="fa-note">متن حقوقی معتبر این صفحه به آلمانی و انگلیسی است؛ متن زیر نسخهٔ انگلیسی است.</p></div><?php endif; ?>
 <section class="section section-top-0">
 	<div class="wrap legal">
 <?php if ( $custom ) : ?>

@@ -43,7 +43,7 @@ add_action( 'rest_api_init', function () {
 } );
 
 function fq_handle_enquiry( WP_REST_Request $r ) {
-	$lang = 'en' === $r->get_param( 'lang' ) ? 'en' : 'de';
+	$lang = in_array( $r->get_param( 'lang' ), array( 'en', 'fa' ), true ) ? $r->get_param( 'lang' ) : 'de';
 	if ( '' !== (string) $r->get_param( 'website' ) ) { // honeypot
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}

@@ -39,6 +39,7 @@ function fq_setting_fields() {
 		'evidence'            => array( 'Prüfnachweise', 'textarea-lg', '', 'Eine Zeile je Nachweis: Prüfung (de) | Prüfung (en) | Norm/Methode | Ergebnis | Datum | Link zum PDF. Erscheint auf der Seite „Standard & Qualität“, sobald mindestens eine Zeile eingetragen ist.', 'evidence' ),
 		// Veröffentlichung
 		'noindex'             => array( 'Suchmaschinen ausschließen (noindex)', 'checkbox', '1', 'Aktiv lassen, bis Impressum und Datenschutz vollständig sind.', 'site' ),
+		'fa_preview'          => array( 'Persische Vorschau unter /fa/', 'checkbox', '1', 'Interne Lesefassung auf Persisch: nirgends verlinkt, für Suchmaschinen gesperrt. Deaktivieren, um sie vollständig abzuschalten.', 'site' ),
 		'notify_email'        => array( 'Empfänger für Anfragen', 'text', '', 'Leer = Administrator-E-Mail.', 'site' ),
 	);
 }
@@ -79,7 +80,7 @@ function fq_partner_public() {
 /** Parsed evidence rows. */
 function fq_evidence( $lang ) {
 	$rows = array();
-	foreach ( preg_split( '/\R/', (string) fq_setting( 'evidence' ) ) as $line ) {
+	foreach ( preg_split( '/\R/u', (string) fq_setting( 'evidence' ) ) as $line ) {
 		$c = array_map( 'trim', explode( '|', $line ) );
 		if ( count( $c ) < 4 || '' === $c[0] ) {
 			continue;
@@ -117,7 +118,7 @@ function fq_missing() {
 
 /** Search-engine control. */
 add_filter( 'wp_robots', function ( $robots ) {
-	if ( fq_setting( 'noindex' ) ) {
+	if ( fq_setting( 'noindex' ) || ( function_exists( 'fqt_lang' ) && 'fa' === fqt_lang() ) ) {
 		$robots['noindex']  = true;
 		$robots['nofollow'] = true;
 	}

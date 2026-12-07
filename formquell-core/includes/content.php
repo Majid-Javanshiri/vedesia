@@ -52,7 +52,7 @@ function fq_ui( $key, $lang ) {
 /** "Title :: text" lines → array of [title, text]. */
 function fq_pairs( $text ) {
 	$out = array();
-	foreach ( preg_split( '/\R/', (string) $text ) as $line ) {
+	foreach ( preg_split( '/\R/u', (string) $text ) as $line ) {
 		$line = trim( $line );
 		if ( '' === $line ) {
 			continue;
@@ -65,5 +65,5 @@ function fq_pairs( $text ) {
 
 /** Plain lines → array. */
 function fq_lines( $text ) {
-	return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) $text ) ) ) );
+	return array_values( array_filter( array_map( 'trim', preg_split( '/\R/u', (string) $text ) ) ) );
 }

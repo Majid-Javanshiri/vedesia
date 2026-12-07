@@ -6,8 +6,9 @@ $s    = function ( $k ) {
 	return trim( (string) fq_setting( $k ) );
 };
 $addr = array_filter( array( fq_company( $lang ), $s( 'street' ), $s( 'postcode_city' ), $s( 'country_' . $lang ) ) );
-fqt_page_head( $de ? 'Rechtliches' : 'Legal', fqt_ui( 'nav.imprint' ) );
+fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' ), fqt_ui( 'nav.imprint' ) );
 ?>
+<?php if ( 'fa' === fqt_lang() ) : ?><div class="wrap"><p class="fa-note">متن حقوقی معتبر این صفحه به آلمانی و انگلیسی است؛ متن زیر نسخهٔ انگلیسی است.</p></div><?php endif; ?>
 <section class="section section-top-0">
 	<div class="wrap legal">
 		<h2 class="h3"><?php echo $de ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG (German Digital Services Act)'; ?></h2>

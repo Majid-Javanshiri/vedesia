@@ -16,14 +16,14 @@ require_once FQT_DIR . '/inc/drawing.php';
 /** Page keys and their slugs per language. */
 function fqt_routes() {
 	return array(
-		'home'      => array( 'de' => '', 'en' => '' ),
-		'licensing' => array( 'de' => 'lizenzmodell', 'en' => 'licensing' ),
-		'standard'  => array( 'de' => 'standard', 'en' => 'standard' ),
-		'partners'  => array( 'de' => 'partner', 'en' => 'partners' ),
-		'company'   => array( 'de' => 'unternehmen', 'en' => 'company' ),
-		'contact'   => array( 'de' => 'kontakt', 'en' => 'contact' ),
-		'imprint'   => array( 'de' => 'impressum', 'en' => 'legal-notice' ),
-		'privacy'   => array( 'de' => 'datenschutz', 'en' => 'privacy' ),
+		'home' => array( 'de' => '', 'en' => '', 'fa' => '' ),
+		'licensing' => array( 'de' => 'lizenzmodell', 'en' => 'licensing', 'fa' => 'licensing' ),
+		'standard' => array( 'de' => 'standard', 'en' => 'standard', 'fa' => 'standard' ),
+		'partners' => array( 'de' => 'partner', 'en' => 'partners', 'fa' => 'partners' ),
+		'company' => array( 'de' => 'unternehmen', 'en' => 'company', 'fa' => 'company' ),
+		'contact' => array( 'de' => 'kontakt', 'en' => 'contact', 'fa' => 'contact' ),
+		'imprint' => array( 'de' => 'impressum', 'en' => 'legal-notice', 'fa' => 'legal-notice' ),
+		'privacy' => array( 'de' => 'datenschutz', 'en' => 'privacy', 'fa' => 'privacy' ),
 	);
 }
 
@@ -77,7 +77,11 @@ function fqt_route() {
 		exit;
 	}
 	$seg = explode( '/', $path );
-	if ( ! in_array( $seg[0], array( 'de', 'en' ), true ) ) {
+	$langs = array( 'de', 'en' );
+	if ( fq_setting( 'fa_preview' ) ) {
+		$langs[] = 'fa'; // internal Persian reading version, not linked anywhere
+	}
+	if ( ! in_array( $seg[0], $langs, true ) ) {
 		return; // leave anything else (wp-login, feeds, …) to WordPress
 	}
 	$lang = $seg[0];
