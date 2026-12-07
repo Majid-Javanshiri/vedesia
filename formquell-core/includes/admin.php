@@ -19,9 +19,24 @@ function fq_page_overview() {
 	echo '<h2>Status</h2><table class="widefat striped" style="max-width:760px"><tbody>';
 	echo '<tr><th>Suchmaschinen</th><td>' . ( fq_setting( 'noindex' ) ? '<strong>ausgeschlossen (noindex)</strong>' : 'zugelassen' ) . '</td></tr>';
 	echo '<tr><th>Firma</th><td>' . esc_html( fq_company( 'de' ) ) . '</td></tr>';
-	echo '<tr><th>Lizenzpartner</th><td>' . ( fq_partner_public() ? 'öffentlich sichtbar' : 'nicht öffentlich (in Verhandlung)' ) . '</td></tr>';
+	echo '<tr><th>Lizenzpartner</th><td>' . ( fq_partner_public() ? 'öffentlich sichtbar' : 'nicht öffentlich (Vertrag nicht als unterzeichnet und freigegeben bestätigt)' ) . '</td></tr>';
+	if ( '' !== trim( (string) fq_setting( 'draft_street' ) ) ) {
+		echo '<tr><th>Anschrift (Entwurf)</th><td>' . esc_html( fq_setting( 'draft_street' ) . ', ' . fq_setting( 'draft_postcode_city' ) ) . ' – <em>nicht veröffentlicht, nicht bestätigt</em><br><small>' . esc_html( fq_setting( 'draft_note' ) ) . '</small></td></tr>';
+	}
 	echo '<tr><th>Anfragen</th><td>' . (int) wp_count_posts( 'fq_enquiry' )->private . ' – <a href="' . esc_url( admin_url( 'edit.php?post_type=fq_enquiry' ) ) . '">ansehen</a></td></tr>';
 	echo '</tbody></table>';
+	if ( function_exists( 'fqt_url' ) ) :
+	echo '<h2>Entwurfsvorschau (nur für angemeldete Administratoren)</h2><p>';
+	foreach ( array( 'imprint' => 'Impressum', 'partners' => 'Partner / Erklärung zur Zusammenarbeit' ) as $pg => $label ) {
+		foreach ( array( 'de', 'en', 'fa' ) as $l ) {
+			if ( 'fa' === $l && ! fq_setting( 'fa_preview' ) ) {
+				continue;
+			}
+			echo '<a class="button" target="_blank" href="' . esc_url( add_query_arg( 'entwurf', '1', fqt_url( $pg, $l ) ) ) . '">' . esc_html( $label . ' ' . strtoupper( $l ) ) . '</a> ';
+		}
+	}
+	echo '</p>';
+	endif;
 	echo '<h2>Noch offen vor der Veröffentlichung</h2>';
 	if ( $missing ) {
 		echo '<ul style="list-style:disc;padding-inline-start:20px">';

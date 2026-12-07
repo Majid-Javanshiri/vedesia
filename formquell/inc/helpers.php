@@ -116,3 +116,26 @@ function fqt_photo( $key, $alt, $class = '', $sizes = '100vw' ) {
 	echo '<figure class="photo ' . esc_attr( $class ) . '"><img src="' . esc_url( $mid ) . '" srcset="' . esc_attr( implode( ', ', $srcset ) ) . '" sizes="' . esc_attr( $sizes ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async" width="1600" height="893">';
 	echo '<figcaption class="photo-label">' . esc_html( 'de' === fqt_lang() ? 'Symbolbild' : 'Illustrative image' ) . '</figcaption></figure>';
 }
+
+/** Cooperation statement (Annex 5 wording) with the legal names filled in; gaps are marked in drafts. */
+function fqt_coop_statement( $draft = false ) {
+	$lang = fqt_lang();
+	$ph   = array(
+		'de' => array( '[Rechtlicher Name von Millennium]', '[rechtlicher Name der Lizenzgeberin]' ),
+		'en' => array( '[Legal name of Millennium]', '[legal name of Licensor]' ),
+		'fa' => array( '[نام حقوقی Millennium]', '[نام حقوقی شرکت لیسانس‌دهنده]' ),
+	);
+	$ph   = isset( $ph[ $lang ] ) ? $ph[ $lang ] : $ph['en'];
+	$fill = function ( $v, $p ) use ( $draft ) {
+		$v = trim( (string) $v );
+		if ( '' !== $v ) {
+			return esc_html( $v );
+		}
+		return $draft ? '<span class="draft-gap">' . esc_html( $p ) . '</span>' : '';
+	};
+	$text = esc_html( fqt_t( 'coop_text' ) );
+	return strtr( $text, array(
+		'{licensee}' => $fill( fq_setting( 'partner_name' ), $ph[0] ),
+		'{licensor}' => $fill( fq_setting( 'licensor_name' ), $ph[1] ),
+	) );
+}

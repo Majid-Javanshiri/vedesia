@@ -9,7 +9,7 @@ function fq_setting_fields() {
 	return array(
 		// Unternehmen / Impressum
 		'company_name'        => array( 'Firmenname', 'text', 'Formquell Keramik GmbH', '', 'legal' ),
-		'legal_status'        => array( 'Rechtlicher Status', 'select:in_registration=In Gründung (i. G.)|registered=Eingetragen', 'in_registration', 'Solange „In Gründung“ gewählt ist, erscheint der Firmenname mit dem Zusatz „i. G.“.', 'legal' ),
+		'legal_status'        => array( 'Rechtlicher Status', 'select:planned=In Vorbereitung (noch nicht gegründet/eingetragen)|in_registration=In Gründung (Gesellschaftsvertrag notariell beurkundet, „i. G.“)|registered=Im Handelsregister eingetragen', 'planned', '„In Gründung“ erst wählen, wenn der Gesellschaftsvertrag notariell beurkundet ist; „Eingetragen“ erst mit Registernummer.', 'legal' ),
 		'directors'           => array( 'Geschäftsführung', 'text', '', 'Vertretungsberechtigte Person(en), Pflicht im Impressum.', 'legal' ),
 		'street'              => array( 'Straße und Hausnummer', 'text', '', '', 'legal' ),
 		'postcode_city'       => array( 'PLZ und Ort', 'text', '', '', 'legal' ),
@@ -19,6 +19,7 @@ function fq_setting_fields() {
 		'phone'               => array( 'Telefon (öffentlich)', 'text', '', '', 'legal' ),
 		'register_court'      => array( 'Registergericht', 'text', '', 'Erst nach Eintragung, z. B. „Amtsgericht München“.', 'legal' ),
 		'register_number'     => array( 'Registernummer', 'text', '', 'z. B. „HRB 123456“.', 'legal' ),
+		'trademark_ref'       => array( 'Markeneintragung FORMQUELL', 'text', '', 'Nur ausfüllen, wenn eine Eintragung vorliegt, z. B. „DPMA 30 2027 000 000“. Erst dann nennt das Impressum den Markeninhaber.', 'legal' ),
 		'vat_id'              => array( 'USt-IdNr.', 'text', '', 'Falls vorhanden.', 'legal' ),
 		'content_responsible' => array( 'Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)', 'textarea', '', 'Name und Anschrift.', 'legal' ),
 		// Hosting (für die Datenschutzerklärung)
@@ -29,12 +30,18 @@ function fq_setting_fields() {
 		'privacy_en'          => array( 'Eigene Datenschutzerklärung (englisch)', 'textarea-lg', '', '', 'privacy' ),
 		// Partner
 		'partner_status'      => array( 'Lizenzpartner Millennium: Status', 'select:negotiation=In Verhandlung (nicht öffentlich)|signed=Vertrag unterzeichnet (öffentlich)|active=Aktiv (öffentlich)', 'negotiation', 'Erst bei „unterzeichnet“ oder „aktiv“ erscheint der Partner auf der Website.', 'partner' ),
-		'partner_name'        => array( 'Name des Partners', 'text', 'Millennium International Ceramic Group', '', 'partner' ),
+		'partner_name'        => array( 'Name des Partners (vollständiger rechtlicher Name)', 'text', '', 'Genau wie im unterzeichneten Vertrag und im amtlichen Register.', 'partner' ),
 		'partner_country_de'  => array( 'Land des Partners (deutsch)', 'text', 'Iran', '', 'partner' ),
 		'partner_country_en'  => array( 'Land des Partners (englisch)', 'text', 'Iran', '', 'partner' ),
+		'licensor_name'       => array( 'Lizenzgeberin (vollständiger rechtlicher Name)', 'text', '', 'Rechtlicher Name der deutschen Gesellschaft laut Vertrag/Register; erscheint in der Erklärung zur Zusammenarbeit.', 'partner' ),
+		'coop_approved'       => array( 'Vertrag unterzeichnet, Rechte geprüft, Wortlaut von beiden Parteien freigegeben', 'checkbox', '', 'Erst wenn dies bestätigt ist (und der Status „unterzeichnet“ oder „aktiv“ lautet), erscheinen Partner und Erklärung öffentlich.', 'partner' ),
 		'partner_url'         => array( 'Website des Partners', 'text', '', 'z. B. https://… (die .ir-Domain von Millennium).', 'partner' ),
-		'partner_scope_de'    => array( 'Umfang der Lizenz (deutsch)', 'textarea', 'Porzellan für Tisch, Dekoration und Sanitär. Lizenz für Standard, Technologie und Marke.', '', 'partner' ),
-		'partner_scope_en'    => array( 'Umfang der Lizenz (englisch)', 'textarea', 'Porcelain for table, decoration and sanitary use. Licence for standard, technology and brand.', '', 'partner' ),
+		'partner_scope_de'    => array( 'Umfang der Lizenz (deutsch)', 'textarea', '', 'Muss Anlage 2 des unterzeichneten Vertrags entsprechen.', 'partner' ),
+		'partner_scope_en'    => array( 'Umfang der Lizenz (englisch)', 'textarea', '', '', 'partner' ),
+		// Entwürfe (nur intern)
+		'draft_street'        => array( 'Entwurf: Straße und Hausnummer', 'text', '', 'Vorgeschlagene Anschrift – wird nie öffentlich angezeigt, nur in der Entwurfsvorschau für Administratoren.', 'draft' ),
+		'draft_postcode_city' => array( 'Entwurf: PLZ und Ort', 'text', '', '', 'draft' ),
+		'draft_note'          => array( 'Entwurf: Hinweis zur Anschrift', 'textarea', '', 'z. B. Anbieter, Stand der Buchung, offene Prüfungen.', 'draft' ),
 		// Nachweise
 		'evidence'            => array( 'Prüfnachweise', 'textarea-lg', '', 'Eine Zeile je Nachweis: Prüfung (de) | Prüfung (en) | Norm/Methode | Ergebnis | Datum | Link zum PDF. Erscheint auf der Seite „Standard & Qualität“, sobald mindestens eine Zeile eingetragen ist.', 'evidence' ),
 		// Veröffentlichung
@@ -49,6 +56,7 @@ function fq_setting_groups() {
 		'legal'    => 'Unternehmen und Impressum',
 		'privacy'  => 'Hosting und Datenschutz',
 		'partner'  => 'Lizenzpartner',
+		'draft'    => 'Entwürfe (nicht öffentlich)',
 		'evidence' => 'Prüfnachweise',
 		'site'     => 'Veröffentlichung',
 	);
@@ -63,18 +71,29 @@ function fq_setting( $key ) {
 	return isset( $f[ $key ] ) ? $f[ $key ][2] : '';
 }
 
-/** Firm name with "i. G." while in formation. */
+/** Firm name with its status suffix while not registered. */
 function fq_company( $lang = 'de' ) {
-	$name = trim( (string) fq_setting( 'company_name' ) );
-	if ( 'in_registration' === fq_setting( 'legal_status' ) ) {
+	$name   = trim( (string) fq_setting( 'company_name' ) );
+	$status = fq_setting( 'legal_status' );
+	if ( 'in_registration' === $status ) {
 		$name .= ' ' . fq_ui( 'status.in_registration', $lang );
+	} elseif ( 'registered' !== $status ) {
+		$name .= ' ' . fq_ui( 'status.planned', $lang );
 	}
 	return $name;
 }
 
-/** Is the licence partner public? */
+/** Is the licence partner public? Needs signed status, explicit approval and both legal names. */
 function fq_partner_public() {
-	return in_array( fq_setting( 'partner_status' ), array( 'signed', 'active' ), true );
+	return in_array( fq_setting( 'partner_status' ), array( 'signed', 'active' ), true )
+		&& fq_setting( 'coop_approved' )
+		&& '' !== trim( (string) fq_setting( 'partner_name' ) )
+		&& '' !== trim( (string) fq_setting( 'licensor_name' ) );
+}
+
+/** Draft preview: only for logged-in administrators with ?entwurf=1. */
+function fq_draft_preview() {
+	return isset( $_GET['entwurf'] ) && is_user_logged_in() && current_user_can( 'manage_options' ); // phpcs:ignore
 }
 
 /** Parsed evidence rows. */
@@ -109,6 +128,15 @@ function fq_missing() {
 	}
 	if ( '' === trim( (string) fq_setting( 'hosting_location' ) ) || 'unknown' === fq_setting( 'hosting_in_eu' ) ) {
 		$m[] = 'Datenschutz: Serverstandort des Hostings';
+	}
+	if ( 'registered' !== fq_setting( 'legal_status' ) ) {
+		$m[] = 'Unternehmen: Gründung/Eintragung der Gesellschaft (Status: ' . ( 'in_registration' === fq_setting( 'legal_status' ) ? 'in Gründung' : 'in Vorbereitung' ) . ')';
+	}
+	if ( '' === trim( (string) fq_setting( 'street' ) ) && '' !== trim( (string) fq_setting( 'draft_street' ) ) ) {
+		$m[] = 'Impressum: vorgeschlagene Anschrift ist noch nicht bestätigt (nur Entwurf)';
+	}
+	if ( ! fq_partner_public() ) {
+		$m[] = 'Partner: Vertrag unterzeichnet, Rechte geprüft und Wortlaut freigegeben (vorher keine öffentliche Nennung)';
 	}
 	if ( fq_partner_public() && '' === trim( (string) fq_setting( 'partner_url' ) ) ) {
 		$m[] = 'Partner: Website von Millennium';
