@@ -27,7 +27,7 @@ $city = trim( (string) fq_setting( 'postcode_city' ) );
 		</nav>
 	</div>
 	<div class="wrap footer-base">
-		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( fq_company( $lang ) ); ?><?php echo $city ? ' · ' . esc_html( $city ) : ''; ?></p>
+		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> FORMQUELL</p>
 		<p class="mono">FORMQUELL</p>
 	</div>
 </footer>

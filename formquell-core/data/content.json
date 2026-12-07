@@ -373,28 +373,28 @@
 		"company": {
 			"de": {
 				"meta_title": "Unternehmen – FORMQUELL",
-				"meta_desc": "Das Unternehmen hinter FORMQUELL: Standard, Technologie und Marke für Porzellan.",
+				"meta_desc": "FORMQUELL: ein Lizenzmodell für Porzellan – Standard, Technologie und Marke.",
 				"kicker": "Unternehmen",
 				"title": "Wir verbinden Form und Verfahren.",
-				"lead": "Hinter FORMQUELL steht die {company}. Sie entwickelt den Standard, die Technologie und die Marke. Hergestellt wird ausschließlich bei Lizenznehmern, in deren eigenen Werken.",
+				"lead": "FORMQUELL ist der Name eines Lizenzmodells für Porzellan: Standard, Technologie und Marke. Hergestellt wird ausschließlich bei Lizenznehmern, in deren eigenen Werken. Angaben zum Anbieter dieser Website stehen im Impressum.",
 				"values_title": "Wofür wir stehen",
 				"values": "Präzision :: Anforderungen, die sich messen lassen – statt Versprechen, die sich nicht prüfen lassen.\nNachvollziehbarkeit :: Eine Freigabe setzt dokumentierte Prüfungen voraus.\nPartnerschaft :: Lizenzen sind auf langfristige Zusammenarbeit angelegt – vom ersten Muster bis zur stabilen Serie."
 			},
 			"en": {
 				"meta_title": "Company – FORMQUELL",
-				"meta_desc": "The company behind FORMQUELL: standard, technology and brand for porcelain.",
+				"meta_desc": "FORMQUELL: a licensing model for porcelain – standard, technology and brand.",
 				"kicker": "Company",
 				"title": "We connect form and process.",
-				"lead": "FORMQUELL is run by {company}. It develops the standard, the technology and the brand. Manufacturing takes place only at licensees, in their own plants.",
+				"lead": "FORMQUELL is the name of a licensing model for porcelain: standard, technology and brand. Manufacturing takes place only at licensees, in their own plants. Details of the provider of this website are given in the legal notice.",
 				"values_title": "What we stand for",
 				"values": "Precision :: Requirements that can be measured – instead of promises that cannot be tested.\nTraceability :: An approval requires documented tests.\nPartnership :: Licences are designed for long-term cooperation – from the first sample to stable production."
 			},
 			"fa": {
 				"meta_title": "شرکت – FORMQUELL",
-				"meta_desc": "شرکت پشت FORMQUELL: استاندارد، فناوری و برند برای چینی.",
+				"meta_desc": "FORMQUELL: یک مدل لیسانس برای چینی؛ استاندارد، فناوری و برند.",
 				"kicker": "شرکت",
 				"title": "ما فرم و فرایند را به هم پیوند می‌دهیم.",
-				"lead": "پشت FORMQUELL شرکت {company} قرار دارد. این شرکت استاندارد، فناوری و برند را توسعه می‌دهد. تولید فقط نزد دارندگان لیسانس و در کارخانه‌های خودشان انجام می‌شود.",
+				"lead": "FORMQUELL نام یک مدل لیسانس برای چینی است: استاندارد، فناوری و برند. تولید فقط نزد دارندگان لیسانس و در کارخانه‌های خودشان انجام می‌شود. اطلاعات ارائه‌دهندهٔ این وب‌سایت در صفحهٔ اطلاعات حقوقی آمده است.",
 				"values_title": "ارزش‌های ما",
 				"values": "دقت :: الزاماتی که می‌توان اندازه گرفت؛ به جای وعده‌هایی که نمی‌توان آزمود.\nقابلیت ردیابی :: هر تأیید مستلزم آزمون‌های مستند است.\nشراکت :: لیسانس‌ها برای همکاری بلندمدت طراحی شده‌اند؛ از اولین نمونه تا تولید پایدار."
 			}

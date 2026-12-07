@@ -21,30 +21,31 @@ fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' )
 <section class="section section-top-0">
 	<div class="wrap legal">
 		<h2 class="h3"><?php echo $de ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG (German Digital Services Act)'; ?></h2>
-		<p>
-			<?php echo esc_html( fq_company( $lang ) ); ?><br>
-			<?php if ( $street && $city ) : ?>
-				<?php echo esc_html( $street ); ?><br><?php echo esc_html( $city ); ?><br>
-			<?php elseif ( $preview && $s( 'draft_street' ) ) : ?>
-				<span class="draft-gap"><?php echo esc_html( $s( 'draft_street' ) ); ?><br><?php echo esc_html( $s( 'draft_postcode_city' ) ); ?><br>(<?php echo $de ? 'vorgeschlagene Anschrift, nicht gebucht/bestätigt' : 'proposed address, not booked/confirmed'; ?>)</span><br>
-			<?php elseif ( $preview ) : ?>
-				<?php echo $pending( $de ? 'Anschrift' : 'Address' ); // phpcs:ignore ?><br>
-			<?php endif; ?>
-			<?php echo esc_html( $s( 'country_' . ( $de ? 'de' : 'en' ) ) ); ?>
-		</p>
-		<?php if ( 'registered' !== $status ) : ?>
-			<p><?php
-			if ( 'in_registration' === $status ) {
-				echo $de ? 'Die Gesellschaft befindet sich in Gründung und ist noch nicht im Handelsregister eingetragen.' : 'The company is in formation and is not yet entered in the commercial register.';
-			} else {
-				echo $de ? 'Die Gesellschaft ist in Vorbereitung und noch nicht im Handelsregister eingetragen. Die vollständigen Anbieterangaben werden ergänzt, sobald sie feststehen.' : 'The company is in preparation and is not yet entered in the commercial register. Full provider details will be added once they are established.';
-			}
-			?></p>
+		<?php if ( fq_operator() ) : ?>
+			<p>
+				<?php echo esc_html( fq_operator() ); ?><br>
+				<?php if ( $street && $city ) : ?><?php echo esc_html( $street ); ?><br><?php echo esc_html( $city ); ?><br><?php endif; ?>
+				<?php echo esc_html( $s( 'country_' . ( $de ? 'de' : 'en' ) ) ); ?>
+			</p>
+		<?php elseif ( $preview ) : ?>
+			<p>
+				<?php echo $pending( $de ? 'Anbieter der Website: Name laut Nachweis' : 'Website provider: name as evidenced' ); // phpcs:ignore ?><br>
+				<?php echo $pending( $de ? 'ladungsfähige Anschrift des Anbieters' : 'Provider\'s address for service' ); // phpcs:ignore ?>
+			</p>
+		<?php else : ?>
+			<p><?php echo $de ? 'Die Angaben zum Anbieter dieser Website werden ergänzt.' : 'Details of the provider of this website will be added.'; ?></p>
+		<?php endif; ?>
+		<?php if ( $preview ) : ?>
+			<div class="draft-banner">
+				<strong><?php echo $de ? 'Entwurfsnotizen (nicht öffentlich)' : 'Draft notes (not public)'; ?></strong><br>
+				<?php echo $de ? 'Geplante deutsche Gesellschaft:' : 'Planned German company:'; ?> <?php echo trim( (string) fq_setting( 'company_name' ) ) ? '<span class="draft-gap">' . esc_html( fq_setting( 'company_name' ) ) . '</span> (' . ( $de ? 'Name und Rechtsform nicht bestätigt, nicht gegründet/eingetragen' : 'name and legal form unconfirmed, not formed/registered' ) . ')' : $pending( $de ? 'Name und Rechtsform' : 'Name and legal form' ); // phpcs:ignore ?><br>
+				<?php echo $de ? 'Vorgeschlagene Anschrift:' : 'Proposed address:'; ?> <?php echo $s( 'draft_street' ) ? '<span class="draft-gap">' . esc_html( $s( 'draft_street' ) . ', ' . $s( 'draft_postcode_city' ) ) . '</span> (' . ( $de ? 'nicht gebucht, nicht aktiviert, Eignung ungeprüft' : 'not booked, not activated, suitability unverified' ) . ')' : $pending( $de ? 'Anschrift' : 'Address' ); // phpcs:ignore ?>
+			</div>
 		<?php endif; ?>
 
 		<?php if ( $s( 'directors' ) || $preview ) : ?>
 			<h2 class="h3"><?php echo $de ? 'Vertreten durch' : 'Represented by'; ?></h2>
-			<p><?php echo $s( 'directors' ) ? esc_html( $s( 'directors' ) ) . ( $de ? ' (Geschäftsführung)' : ' (Managing Director)' ) : $pending( $de ? 'Geschäftsführung' : 'Managing director' ); // phpcs:ignore ?></p>
+			<p><?php echo $s( 'directors' ) ? esc_html( $s( 'directors' ) ) . ( $de ? '' : '' ) : $pending( $de ? 'nur falls der Anbieter ein Unternehmen ist: vertretungsberechtigte Person' : 'only if the provider is a company: authorised representative' ); // phpcs:ignore ?></p>
 		<?php endif; ?>
 
 		<?php if ( $s( 'email' ) || $s( 'phone' ) || $preview ) : ?>
@@ -61,7 +62,7 @@ fqt_page_head( $de ? 'Rechtliches' : ( 'fa' === $lang ? 'حقوقی' : 'Legal' )
 			<p><?php echo $de ? 'Registergericht' : 'Register court'; ?>: <?php echo esc_html( $s( 'register_court' ) ); ?><br><?php echo $de ? 'Registernummer' : 'Register number'; ?>: <?php echo esc_html( $s( 'register_number' ) ); ?></p>
 		<?php elseif ( $preview ) : ?>
 			<h2 class="h3"><?php echo $de ? 'Registereintrag' : 'Register entry'; ?></h2>
-			<p><?php echo $de ? 'Registergericht' : 'Register court'; ?>: <?php echo $pending( $de ? 'nach Eintragung' : 'after registration' ); // phpcs:ignore ?><br><?php echo $de ? 'Registernummer' : 'Register number'; ?>: <?php echo $pending( 'HRB' ); // phpcs:ignore ?></p>
+			<p><?php echo $de ? 'Registergericht' : 'Register court'; ?>: <?php echo $pending( $de ? 'nur falls der Anbieter eingetragen ist' : 'only if the provider is registered' ); // phpcs:ignore ?><br><?php echo $de ? 'Registernummer' : 'Register number'; ?>: <?php echo $pending( 'HRB' ); // phpcs:ignore ?></p>
 		<?php endif; ?>
 
 		<?php if ( $s( 'vat_id' ) ) : ?>

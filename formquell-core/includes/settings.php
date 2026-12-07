@@ -8,11 +8,12 @@ defined( 'ABSPATH' ) || exit;
 function fq_setting_fields() {
 	return array(
 		// Unternehmen / Impressum
-		'company_name'        => array( 'Firmenname', 'text', 'Formquell Keramik GmbH', '', 'legal' ),
-		'legal_status'        => array( 'Rechtlicher Status', 'select:planned=In Vorbereitung (noch nicht gegründet/eingetragen)|in_registration=In Gründung (Gesellschaftsvertrag notariell beurkundet, „i. G.“)|registered=Im Handelsregister eingetragen', 'planned', '„In Gründung“ erst wählen, wenn der Gesellschaftsvertrag notariell beurkundet ist; „Eingetragen“ erst mit Registernummer.', 'legal' ),
-		'directors'           => array( 'Geschäftsführung', 'text', '', 'Vertretungsberechtigte Person(en), Pflicht im Impressum.', 'legal' ),
-		'street'              => array( 'Straße und Hausnummer', 'text', '', '', 'legal' ),
-		'postcode_city'       => array( 'PLZ und Ort', 'text', '', '', 'legal' ),
+		'operator_name'       => array( 'Anbieter der Website (Name laut Nachweis)', 'text', '', 'Wer die Website derzeit tatsächlich betreibt: natürliche Person oder bereits bestehendes Unternehmen, genau wie im Ausweis bzw. Registerauszug. Erst wenn ausgefüllt, nennt das Impressum einen Anbieter. Nicht den geplanten Firmennamen eintragen.', 'legal' ),
+		'company_name'        => array( 'Entwurf: vorgesehener Firmenname der deutschen Gesellschaft', 'text', '', 'Nicht öffentlich. Erscheint nur in der Entwurfsvorschau, bis Name und Rechtsform feststehen und belegt sind.', 'draft' ),
+		'legal_status'        => array( 'Rechtlicher Status', 'select:planned=In Vorbereitung (noch nicht gegründet/eingetragen)|in_registration=In Gründung (Gesellschaftsvertrag notariell beurkundet, „i. G.“)|registered=Im Handelsregister eingetragen', 'planned', '„In Gründung“ erst wählen, wenn der Gesellschaftsvertrag notariell beurkundet ist; „Eingetragen“ erst mit Registernummer.', 'draft' ),
+		'directors'           => array( 'Vertretungsberechtigte Person(en)', 'text', '', 'Nur wenn der Anbieter ein Unternehmen ist (z. B. Geschäftsführung), laut Registerauszug.', 'legal' ),
+		'street'              => array( 'Anschrift des Anbieters: Straße und Hausnummer', 'text', '', 'Ladungsfähige Anschrift, die tatsächlich genutzt werden kann. Vorgeschlagene, noch nicht aktive Anschriften gehören in „Entwürfe“.', 'legal' ),
+		'postcode_city'       => array( 'Anschrift des Anbieters: PLZ und Ort', 'text', '', '', 'legal' ),
 		'country_de'          => array( 'Land (deutsch)', 'text', 'Deutschland', '', 'legal' ),
 		'country_en'          => array( 'Land (englisch)', 'text', 'Germany', '', 'legal' ),
 		'email'               => array( 'E-Mail (öffentlich)', 'text', '', 'Pflicht im Impressum.', 'legal' ),
@@ -71,7 +72,12 @@ function fq_setting( $key ) {
 	return isset( $f[ $key ] ) ? $f[ $key ][2] : '';
 }
 
-/** Firm name with its status suffix while not registered. */
+/** Current website operator as evidenced (public). Empty until entered. */
+function fq_operator() {
+	return trim( (string) fq_setting( 'operator_name' ) );
+}
+
+/** Planned company name with status suffix – for drafts and admin only. */
 function fq_company( $lang = 'de' ) {
 	$name   = trim( (string) fq_setting( 'company_name' ) );
 	$status = fq_setting( 'legal_status' );
@@ -118,7 +124,7 @@ function fq_evidence( $lang ) {
 /** Missing items for the status page. */
 function fq_missing() {
 	$m = array();
-	foreach ( array( 'directors', 'street', 'postcode_city', 'email' ) as $k ) {
+	foreach ( array( 'operator_name', 'street', 'postcode_city', 'email' ) as $k ) {
 		if ( '' === trim( (string) fq_setting( $k ) ) ) {
 			$m[] = 'Impressum: ' . fq_setting_fields()[ $k ][0];
 		}
@@ -130,7 +136,7 @@ function fq_missing() {
 		$m[] = 'Datenschutz: Serverstandort des Hostings';
 	}
 	if ( 'registered' !== fq_setting( 'legal_status' ) ) {
-		$m[] = 'Unternehmen: Gründung/Eintragung der Gesellschaft (Status: ' . ( 'in_registration' === fq_setting( 'legal_status' ) ? 'in Gründung' : 'in Vorbereitung' ) . ')';
+		$m[] = 'Deutsche Gesellschaft: Name und Rechtsform festlegen, gründen und eintragen (bis dahin nur Entwurf, nicht öffentlich)';
 	}
 	if ( '' === trim( (string) fq_setting( 'street' ) ) && '' !== trim( (string) fq_setting( 'draft_street' ) ) ) {
 		$m[] = 'Impressum: vorgeschlagene Anschrift ist noch nicht bestätigt (nur Entwurf)';

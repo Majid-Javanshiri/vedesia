@@ -18,7 +18,8 @@ function fq_page_overview() {
 	echo '<p>Die Website wird vom Theme „FORMQUELL“ ausgegeben. Texte, Rechtsangaben und Partnerstatus werden hier verwaltet.</p>';
 	echo '<h2>Status</h2><table class="widefat striped" style="max-width:760px"><tbody>';
 	echo '<tr><th>Suchmaschinen</th><td>' . ( fq_setting( 'noindex' ) ? '<strong>ausgeschlossen (noindex)</strong>' : 'zugelassen' ) . '</td></tr>';
-	echo '<tr><th>Firma</th><td>' . esc_html( fq_company( 'de' ) ) . '</td></tr>';
+	echo '<tr><th>Anbieter (öffentlich)</th><td>' . ( fq_operator() ? esc_html( fq_operator() ) : '<em>nicht eingetragen – Impressum nennt keinen Anbieter</em>' ) . '</td></tr>';
+	echo '<tr><th>Deutsche Gesellschaft (Entwurf)</th><td>' . ( trim( (string) fq_setting( 'company_name' ) ) ? esc_html( fq_company( 'de' ) ) . ' – <em>nicht öffentlich</em>' : '<em>Name und Rechtsform noch offen</em>' ) . '</td></tr>';
 	echo '<tr><th>Lizenzpartner</th><td>' . ( fq_partner_public() ? 'öffentlich sichtbar' : 'nicht öffentlich (Vertrag nicht als unterzeichnet und freigegeben bestätigt)' ) . '</td></tr>';
 	if ( '' !== trim( (string) fq_setting( 'draft_street' ) ) ) {
 		echo '<tr><th>Anschrift (Entwurf)</th><td>' . esc_html( fq_setting( 'draft_street' ) . ', ' . fq_setting( 'draft_postcode_city' ) ) . ' – <em>nicht veröffentlicht, nicht bestätigt</em><br><small>' . esc_html( fq_setting( 'draft_note' ) ) . '</small></td></tr>';

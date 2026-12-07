@@ -19,7 +19,7 @@ function fqt_url( $key, $lang = null, $hash = '' ) {
 /** Page text of the current page (or another page). */
 function fqt_t( $key, $page = null ) {
 	$text = fq_text( $page ? $page : fqt_page(), $key, fqt_lang() );
-	return str_replace( '{company}', fq_company( fqt_lang() ), $text );
+	return str_replace( '{company}', 'FORMQUELL', $text );
 }
 function fqt_e( $key, $page = null ) {
 	echo esc_html( fqt_t( $key, $page ) );

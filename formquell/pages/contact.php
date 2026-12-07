@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 $lang  = fqt_lang();
 $email = trim( (string) fq_setting( 'email' ) );
 $phone = trim( (string) fq_setting( 'phone' ) );
-$addr  = array_filter( array( fq_company( $lang ), fq_setting( 'street' ), fq_setting( 'postcode_city' ), fq_setting( 'country_' . $lang ) ) );
+$addr  = fq_operator() ? array_filter( array( fq_operator(), fq_setting( 'street' ), fq_setting( 'postcode_city' ), fq_setting( 'country_' . ( 'de' === $lang ? 'de' : 'en' ) ) ) ) : array();
 $kind  = isset( $_GET['kind'] ) ? sanitize_key( wp_unslash( $_GET['kind'] ) ) : 'manufacturer'; // phpcs:ignore
 fqt_page_head( fqt_t( 'kicker' ), fqt_t( 'title' ), fqt_t( 'lead' ) );
 ?>
@@ -58,7 +58,7 @@ fqt_page_head( fqt_t( 'kicker' ), fqt_t( 'title' ), fqt_t( 'lead' ) );
 				<?php if ( $email ) : ?><p><a class="big-link" href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a></p><?php endif; ?>
 				<?php if ( $phone ) : ?><p><a class="big-link" href="tel:<?php echo esc_attr( preg_replace( '/[^+\d]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></p><?php endif; ?>
 			<?php endif; ?>
-			<address class="addr"><?php echo implode( '<br>', array_map( 'esc_html', $addr ) ); // phpcs:ignore ?></address>
+			<?php if ( $addr ) : ?><address class="addr"><?php echo implode( '<br>', array_map( 'esc_html', $addr ) ); // phpcs:ignore ?></address><?php endif; ?>
 		</aside>
 	</div>
 </section>
